@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ttown Data Transfer Services | Tucson Phone & Cloud Help</title>
+  <meta name="description" content="Ttown Data Transfer Services helps Tucson customers move contacts, photos, videos, messages, apps, SIM cards, cloud storage, and files to new devices. At-home visits by appointment or phone help available." />
+
+  <style>
+    :root {
+      --bg: #06111f;
+      --bg2: #0b1f35;
+      --card: rgba(255,255,255,0.08);
+      --card2: rgba(255,255,255,0.12);
+      --text: #f6fbff;
+      --muted: #b9cad8;
+      --blue: #00c8ff;
+      --cyan: #76f4ff;
+      --green: #2dff9d;
+      --gold: #ffd166;
+      --danger: #ff6b6b;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(0,200,255,.35), transparent 32%),
+        radial-gradient(circle at top right, rgba(45,255,157,.18), transparent 28%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(6,17,31,.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: .4px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: #03101c;
+      font-weight: 900;
+      box-shadow: 0 0 28px rgba(0,200,255,.45);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid rgba(255,255,255,.18);
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: #04111d;
+      box-shadow: 0 14px 35px rgba(0,200,255,.25);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .hero {
+      padding: 88px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 13px;
+      border: 1px solid rgba(118,244,255,.35);
+      background: rgba(118,244,255,.08);
+      border-radius: 999px;
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: .95;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--cyan), var(--green), var(--gold));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(17px, 2.2vw, 22px);
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 650px;
+    }
+
+    .trust {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .trust strong {
+      display: block;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .trust span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .phone-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 34px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .phone-screen {
+      min-height: 490px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 30% 10%, rgba(118,244,255,.35), transparent 30%),
+        linear-gradient(160deg, #08192b, #06111f);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .device-top {
+      width: 120px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.18);
+      margin: 0 auto 28px;
+    }
+
+    .transfer-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .mini-device {
+      width: 92px;
+      height: 150px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 10px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .mini-device span {
+      display: block;
+      height: 12px;
+      background: rgba(118,244,255,.35);
+      border-radius: 999px;
+    }
+
+    .arrow {
+      flex: 1;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      position: relative;
+      border-radius: 99px;
+    }
+
+    .arrow:after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      top: -6px;
+      width: 14px;
+      height: 14px;
+      border-top: 3px solid var(--green);
+      border-right: 3px solid var(--green);
+      transform: rotate(45deg);
+    }
+
+    .screen-list {
+      margin-top: 26px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .screen-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 14px 38px rgba(0,0,0,.18);
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(0,200,255,.14);
+      border: 1px solid rgba(118,244,255,.24);
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-top: 10px;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .price-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 30px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card.featured {
+      border-color: rgba(45,255,157,.45);
+      box-shadow: 0 0 45px rgba(45,255,157,.12);
+    }
+
+    .price {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin: 12px 0;
+      color: var(--green);
+    }
+
+    .price small {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .note-box {
+      background: rgba(255,209,102,.09);
+      border: 1px solid rgba(255,209,102,.26);
+      border-radius: 22px;
+      padding: 20px;
+      color: #fff4cf;
+      margin-top: 24px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .step {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .step:before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: #04111d;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .service-area {
+      background:
+        linear-gradient(135deg, rgba(0,200,255,.12), rgba(45,255,157,.08)),
+        rgba(255,255,255,.05);
+      border-top: 1px solid rgba(255,255,255,.12);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(0,200,255,.18), rgba(45,255,157,.16));
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 34px;
+      padding: 44px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 auto 22px;
+      font-size: 18px;
+    }
+
+    .contact-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .fine-print {
+      max-width: 900px;
+      margin: 22px auto 0;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid,
+      .pricing,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .trust-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 54px;
+      }
+
+      .phone-screen {
+        min-height: 400px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions .btn,
+      .contact-strip .btn {
+        width: 100%;
+      }
+
+      .price {
+        font-size: 44px;
+      }
+
+      .mini-device {
+        width: 74px;
+        height: 124px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Ttown Data Transfer Services home">
+        <span class="logo">TT</span>
+        <span>Ttown Data Transfer Services</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-primary" href="sms:15206009893">Text Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="badge">Tucson device setup • data transfer • cloud cleanup</div>
+          <h1>New phone? <span class="gradient-text">We move your data right.</span></h1>
+          <p class="lead">
+            Ttown Data Transfer Services helps move contacts, photos, videos, messages, apps, settings, SIM cards, cloud storage, and important files to your new device — without the stress.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="sms:15206009893">Text 520-600-9893</a>
+            <a class="btn btn-secondary" href="mailto:lilmobsta5150@gmail.com">Email for Appointment</a>
+          </div>
+
+          <div class="trust-row">
+            <div class="trust">
+              <strong>$100</strong>
+              <span>At-home Tucson visit by appointment</span>
+            </div>
+            <div class="trust">
+              <strong>$50</strong>
+              <span>Phone help / remote guidance</span>
+            </div>
+            <div class="trust">
+              <strong>Local</strong>
+              <span>Anywhere in Tucson by request</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-card" aria-label="Data transfer visual">
+          <div class="phone-screen">
+            <div class="device-top"></div>
+
+            <div class="transfer-line">
+              <div class="mini-device">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="arrow"></div>
+              <div class="mini-device">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="screen-list">
+              <div class="screen-item"><span>Contacts moved</span><span class="check">✓</span></div>
+              <div class="screen-item"><span>Photos & videos transferred</span><span class="check">✓</span></div>
+              <div class="screen-item"><span>Cloud storage organized</span><span class="check">✓</span></div>
+              <div class="screen-item"><span>Old device removed from account</span><span class="check">✓</span></div>
+              <div class="screen-item"><span>SIM transfer help</span><span class="check">✓</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>What We Help With</h2>
+          <p>Simple, patient, real-world help for switching devices, cleaning storage, recovering access, and protecting your accounts before you let go of an old phone.</p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="icon">📱</div>
+            <h3>Phone-to-Phone Transfers</h3>
+            <p>Move important data from an old device to a new one.</p>
+            <ul>
+              <li>Contacts</li>
+              <li>Photos and videos</li>
+              <li>Messages</li>
+              <li>Apps and settings</li>
+              <li>SIM card transfer help</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="icon">☁️</div>
+            <h3>Cloud Storage Cleanup</h3>
+            <p>Help clearing out crowded cloud accounts and organizing files.</p>
+            <ul>
+              <li>Move files, photos, and videos</li>
+              <li>Clean up cloud storage</li>
+              <li>Transfer to external hard drive</li>
+              <li>Organize folders for easier access</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="icon">🔐</div>
+            <h3>Password & Account Help</h3>
+            <p>Support with account access and device removal using the account owner’s permission.</p>
+            <ul>
+              <li>Password reset guidance</li>
+              <li>Account recovery help</li>
+              <li>Remove old devices from accounts</li>
+              <li>Prepare accounts for new device setup</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="icon">🧹</div>
+            <h3>Old Device Prep</h3>
+            <p>Before selling, trading, or handing down your device, make sure your personal data and accounts are handled correctly.</p>
+            <ul>
+              <li>Sign out of accounts</li>
+              <li>Check backup status</li>
+              <li>Remove device from account list</li>
+              <li>Factory reset guidance</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="icon">💾</div>
+            <h3>External Drive Transfers</h3>
+            <p>Move large photo and video libraries from phones or cloud storage to an external hard drive for long-term storage.</p>
+            <ul>
+              <li>Photos</li>
+              <li>Videos</li>
+              <li>Documents</li>
+              <li>Family files</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="icon">🏠</div>
+            <h3>At-Home Visits</h3>
+            <p>Available anywhere in Tucson by appointment request. Great for people who need hands-on help setting up a new phone, tablet, or storage device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="service-area">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Simple Pricing</h2>
+          <p>Clear pricing for local Tucson help or phone guidance.</p>
+        </div>
+
+        <div class="pricing">
+          <div class="price-card featured">
+            <h3>At-Home Visit</h3>
+            <div class="price">$100</div>
+            <p>Anywhere in Tucson by appointment request.</p>
+            <ul>
+              <li>Hands-on device transfer support</li>
+              <li>Cloud storage cleanup help</li>
+              <li>External hard drive transfer help</li>
+              <li>Old device account removal guidance</li>
+            </ul>
+            <br />
+            <a class="btn btn-primary" href="sms:15206009893">Request Appointment</a>
+          </div>
+
+          <div class="price-card">
+            <h3>Phone Help</h3>
+            <div class="price">$50</div>
+            <p>Help over the phone for setup questions, account recovery steps, storage cleanup, or transfer guidance.</p>
+            <ul>
+              <li>Step-by-step phone support</li>
+              <li>Transfer guidance</li>
+              <li>Password reset direction</li>
+              <li>Cloud storage walkthrough</li>
+            </ul>
+            <br />
+            <a class="btn btn-secondary" href="sms:15206009893">Text for Phone Help</a>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>Important:</strong> Password and account recovery help is only provided for accounts and devices you own or have permission to access. Some services may require your account login, verification code, carrier access, Apple ID, Google account, or cloud account approval.
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>How It Works</h2>
+          <p>A simple process so your data is moved safely and your old device is ready to disconnect.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <h3>Text First</h3>
+            <p>Send a text with what device you have, what device you are moving to, and what you need transferred.</p>
+          </div>
+
+          <div class="step">
+            <h3>Confirm Access</h3>
+            <p>Make sure passwords, verification codes, cloud access, and chargers are available before the appointment.</p>
+          </div>
+
+          <div class="step">
+            <h3>Transfer & Organize</h3>
+            <p>Move contacts, photos, videos, messages, apps, SIM card data, and cloud files where possible.</p>
+          </div>
+
+          <div class="step">
+            <h3>Old Device Cleanup</h3>
+            <p>Remove the old device from accounts, confirm backups, and guide you through reset steps when ready.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta">
+          <h2>Need help moving to a new device?</h2>
+          <p>
+            Text Ttown Data Transfer Services today. Available for Tucson at-home visits by appointment or phone help.
+          </p>
+
+          <div class="contact-strip">
+            <a class="btn btn-primary" href="sms:15206009893">Text 520-600-9893</a>
+            <a class="btn btn-secondary" href="tel:15206009893">Call 520-600-9893</a>
+            <a class="btn btn-secondary" href="mailto:lilmobsta5150@gmail.com">lilmobsta5150@gmail.com</a>
+          </div>
+
+          <p class="fine-print">
+            Service results can depend on device condition, account access, carrier rules, cloud storage limits, available backups, passwords, and platform restrictions.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Ttown Data Transfer Services. Tucson, Arizona.</p>
+      <p>Phone/Text: 520-600-9893 • Email: lilmobsta5150@gmail.com</p>
+    </div>
+  </footer>
+</body>
+</html>
